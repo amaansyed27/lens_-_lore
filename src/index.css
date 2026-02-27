@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  * {
+    @apply border-ink;
+  }
+}
+
+@layer components {
+  .brutal-card {
+    @apply bg-paper border-2 border-ink shadow-brutal rounded-none transition-all duration-150;
+  }
+
+  .brutal-card:hover {
+    @apply shadow-brutal-lg;
+    transform: translate(-2px, -2px);
+  }
+
+  .brutal-btn {
+    @apply px-5 py-3 border-2 border-ink shadow-brutal font-bold text-ink 
+           transition-all duration-100 active:shadow-none active:translate-x-[4px] active:translate-y-[4px]
+           cursor-pointer select-none;
+  }
+
+  .brutal-btn:hover {
+    transform: translate(-1px, -1px);
+    @apply shadow-brutal-lg;
+  }
+
+  .brutal-btn-yellow {
+    @apply brutal-btn bg-accent-yellow;
+  }
+
+  .brutal-btn-orange {
+    @apply brutal-btn bg-accent-orange;
+  }
+
+  .brutal-btn-mint {
+    @apply brutal-btn bg-accent-mint;
+  }
+
+  .ticket-card {
+    @apply brutal-card relative overflow-hidden;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 4px,
+      #1A1A1A 4px,
+      #1A1A1A 5px,
+      transparent 5px,
+      transparent 12px
+    );
+    background-size: 1px 12px;
+    background-position: right;
+    background-repeat: repeat-y;
+  }
+
+  .ticket-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 28px;
+    bottom: 0;
+    width: 0;
+    border-right: 2px dashed #1A1A1A;
+    opacity: 0.4;
+  }
+
+  .tab-btn {
+    @apply px-4 py-2 border-2 border-ink font-semibold text-sm transition-all duration-100 cursor-pointer;
+  }
+
+  .tab-btn-active {
+    @apply bg-accent-yellow shadow-brutal-sm;
+  }
+
+  .tab-btn-inactive {
+    @apply bg-paper hover:bg-accent-yellow/20;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1A1A1A;
+  border: 1px solid #FDFBF7;
+}
+
+/* Timeline connector */
+.timeline-dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: calc(100% + 8px);
+  background: #1A1A1A;
+}
+
+.timeline-item:last-child .timeline-dot::before {
+  display: none;
+}
+
+/* Chat bubble animation */
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-message {
+  animation: message-in 0.25s ease-out;
+}
+
+/* Map pin pulse */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.map-pin-pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-ring 2s ease-out infinite;
+  opacity: 0.3;
+}
+
+/* Dropzone */
+.dropzone-active {
+  @apply border-accent-orange bg-accent-orange/10;
+}
